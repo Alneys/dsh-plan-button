@@ -17,12 +17,12 @@ window.__ModuleLoader__.load({
     const NS = 'planEnter';
 
     const zh = {
-      'label': '计划',
+      label: '计划',
       'enter.aria': '进入计划模式',
       'enter.failed': '进入计划模式失败',
     };
     const en = {
-      'label': 'Plan',
+      label: 'Plan',
       'enter.aria': 'Enter plan mode',
       'enter.failed': 'Could not enter plan mode',
     };
@@ -88,12 +88,40 @@ window.__ModuleLoader__.load({
 
     /** 14px plan glyph: a sheet with a line and a check, drawn with currentColor. */
     function PlanGlyph() {
-      return h('svg', {
-        className: 'pl-enter-glyph', viewBox: '0 0 14 14', width: 14, height: 14, 'aria-hidden': true,
-      },
-        h('rect', { x: 2.2, y: 1.4, width: 9.6, height: 11.2, rx: 1.8, fill: 'none', stroke: 'currentColor', strokeWidth: 1.2 }),
-        h('path', { d: 'M4.6 4.6h4.8', stroke: 'currentColor', strokeWidth: 1.2, strokeLinecap: 'round' }),
-        h('path', { d: 'M4.6 8.6l1.8 1.8 3-3.4', fill: 'none', stroke: 'currentColor', strokeWidth: 1.2, strokeLinecap: 'round', strokeLinejoin: 'round' }));
+      return h(
+        'svg',
+        {
+          className: 'pl-enter-glyph',
+          viewBox: '0 0 14 14',
+          width: 14,
+          height: 14,
+          'aria-hidden': true,
+        },
+        h('rect', {
+          x: 2.2,
+          y: 1.4,
+          width: 9.6,
+          height: 11.2,
+          rx: 1.8,
+          fill: 'none',
+          stroke: 'currentColor',
+          strokeWidth: 1.2,
+        }),
+        h('path', {
+          d: 'M4.6 4.6h4.8',
+          stroke: 'currentColor',
+          strokeWidth: 1.2,
+          strokeLinecap: 'round',
+        }),
+        h('path', {
+          d: 'M4.6 8.6l1.8 1.8 3-3.4',
+          fill: 'none',
+          stroke: 'currentColor',
+          strokeWidth: 1.2,
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round',
+        }),
+      );
     }
 
     /**
@@ -109,7 +137,9 @@ window.__ModuleLoader__.load({
       const aliveRef = useRef(true);
       useEffect(() => {
         aliveRef.current = true;
-        return () => { aliveRef.current = false; };
+        return () => {
+          aliveRef.current = false;
+        };
       }, []);
 
       if (plan === undefined) return null;
@@ -124,53 +154,74 @@ window.__ModuleLoader__.load({
       const enter = () => {
         setBusy(true);
         setError(null);
-        void enterPlanMode().then((failure) => {
-          if (!aliveRef.current) return;
-          setBusy(false);
-          setError(failure);
-        }, (reason) => {
-          if (!aliveRef.current) return;
-          setBusy(false);
-          setError(reason instanceof Error ? reason.message : String(reason));
-        });
+        void enterPlanMode().then(
+          (failure) => {
+            if (!aliveRef.current) return;
+            setBusy(false);
+            setError(failure);
+          },
+          (reason) => {
+            if (!aliveRef.current) return;
+            setBusy(false);
+            setError(reason instanceof Error ? reason.message : String(reason));
+          },
+        );
       };
 
-      return h('span', { className: 'pl-enter-wrap' },
+      return h(
+        'span',
+        { className: 'pl-enter-wrap' },
         h('style', null, STYLES),
-        h('button', {
-          type: 'button',
-          className: 'pl-enter-chip',
-          'aria-label': t('enter.aria'),
-          disabled: removed || busy,
-          onClick: enter,
-        },
+        h(
+          'button',
+          {
+            type: 'button',
+            className: 'pl-enter-chip',
+            'aria-label': t('enter.aria'),
+            disabled: removed || busy,
+            onClick: enter,
+          },
           h(PlanGlyph),
           t('label'),
         ),
         error !== null
-          ? h('span', { className: 'pl-enter-error', role: 'status', title: error }, t('enter.failed'))
-          : null);
+          ? h(
+              'span',
+              { className: 'pl-enter-error', role: 'status', title: error },
+              t('enter.failed'),
+            )
+          : null,
+      );
     }
 
     return {
       inject: ['slots', 'locale', 'remote', 'remote.commands'],
       apply(ctx) {
         ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'plan-enter: dictionaries');
-        ctx.effect(() => ctx.slots.inject('conversation.input.left', () => ctx.slots.register({
-          name: 'conversation.input.left',
-          id: 'plan-enter',
-          order: -1,
-          locale: NS,
-          inject: (sessionId) => ({
-            // Failure strings stay English (error-surface policy: not localized).
-            enterPlanMode: async () => {
-              const result = await ctx.remote.commands.execute(sessionId, '/plan', []);
-              if (!result.ok) return `${result.error.message} (${result.error.code})`;
-              if (result.value === undefined) return 'unknown command: /plan';
-              return null;
-            },
-          }),
-        }, PlanEnterChip)), 'plan-enter: composer button');
+        ctx.effect(
+          () =>
+            ctx.slots.inject('conversation.input.left', () =>
+              ctx.slots.register(
+                {
+                  name: 'conversation.input.left',
+                  id: 'plan-enter',
+                  order: -1,
+                  locale: NS,
+                  inject: (sessionId) => ({
+                    // Failure strings stay English (error-surface policy: not localized).
+                    enterPlanMode: async () => {
+                      const result = await ctx.remote.commands.execute(sessionId, '/plan', []);
+                      if (!result.ok) return `${result.error.message} (${result.error.code})`;
+                      if (result.value === undefined) return 'unknown command: /plan';
+                      return null;
+                    },
+                  }),
+                },
+                PlanEnterChip,
+              ),
+            ),
+          'plan-enter: composer button',
+        );
       },
     };
   },
