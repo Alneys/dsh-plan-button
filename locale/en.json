@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Plan mode enter button (dsh-plan-button)",
+    "description": "One click into plan mode: a compact Plan button beside the permission picker in the composer tool row runs the host /plan command, letting the agent plan first and submit a plan for review."
+  }
+}
