@@ -1,15 +1,21 @@
-# Plan mode enter button
+# Plan-mode entry button
 
 [中文](README.md) | English
 
-[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
-Plugin ID: `dsh-plan-button`
+## Features
 
-A Plan button for the conversation UI (Host + Client plugin): adds a compact
-“Plan” button to the right of the permission picker in the composer tool row,
-which runs the host `/plan` command.
+One-click plan mode: adds a compact “Plan” button to the right of the
+permission picker in the composer tool row; clicking it runs the host
+`/plan` command.
+
+## Installation
+
+```sh
+dsh plugin add github:Alneys/dsh-plan-button
+```
 
 ## Preview
 
@@ -36,3 +42,7 @@ which runs the host `/plan` command.
   user switched this session back to the default mode." on leaving); toggling
   repeatedly with this button accumulates these duplicate notices, bloating
   the context and wasting tokens.
+
+## License
+
+[MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)

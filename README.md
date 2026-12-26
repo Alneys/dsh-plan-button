@@ -1,18 +1,24 @@
-# 计划入口按钮 / Plan mode enter button
+# 计划入口按钮 / Plan-mode entry button
 
 中文 | [English](README.en.md)
 
-[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
-插件 ID：`dsh-plan-button`
+## 功能概览
 
-会话界面中的 Plan 按钮（Host + Client 插件）：在对话输入框工具行中，「完全权限」权限
-选择器右侧添加一个紧凑的「计划」按钮，点击执行 host 的 `/plan` 命令。
+一键进入计划模式：在对话输入框工具行中，「完全权限」权限选择器右侧添加一个紧凑的
+「计划」按钮，点击即执行 host 的 `/plan` 命令。
 
-A Plan button for the conversation UI (Host + Client plugin): adds a compact
-“Plan” button to the right of the permission picker in the composer tool row,
-which runs the host `/plan` command.
+One-click plan mode: adds a compact “Plan” button to the right of the
+permission picker in the composer tool row; clicking it runs the host
+`/plan` command.
+
+## 安装
+
+```sh
+dsh plugin add github:Alneys/dsh-plan-button
+```
 
 ## 预览
 
@@ -34,3 +40,7 @@ which runs the host `/plan` command.
   注入 "The user switched this session to plan mode."，退出时注入 "The user
   switched this session back to the default mode."；反复点击本按钮切换模式
   时，这两条提示会不断重复累积，撑大上下文、浪费 token。
+
+## 许可
+
+[MIT + NO CLAUDE License（MITNC-1.0）](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)
